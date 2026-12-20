@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HESED Painting of Georgia LLC | Pintura Residencial e Comercial de Alto Padrão</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display para toques de luxo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        hesed: {
+                            black: '#0F1115',
+                            dark: '#181B20',
+                            gold: '#D4AF37',
+                            goldLight: '#F3D066',
+                            goldDark: '#AA821E',
+                            silver: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Gradiente metálico dourado inspirado na logo */
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3D066 50%, #AA821E 100%);
+        }
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3D066 50%, #B88A1E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Faixa sutil com as cores da pincelada da logo */
+        .rainbow-accent {
+            background: linear-gradient(90deg, #EF4444, #F59E0B, #10B981, #3B82F6, #8B5CF6);
+        }
+        /* Estilização customizada para o Slider Antes/Depois */
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        .ba-before-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            border-right: 3px solid #D4AF37;
+        }
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #0F1115;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: ew-resize;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            z-index: 20;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-hesed-gold selection:text-hesed-black">
+
+    <!-- Notificação Toast Customizada (Substitui alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Barra Superior de Controle do Protótipo (Para o Cliente testar Site vs Admin) -->
+    <div class="bg-hesed-black text-white text-xs py-2 px-4 border-b border-hesed-gold/30 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-slate-300">Modo Protótipo Interativo:</span>
+                <span id="current-mode-badge" class="font-semibold text-hesed-gold">Visão do Cliente (Site Público)</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="switchView('public')" id="btn-view-public" class="px-3 py-1 rounded-full bg-hesed-gold text-hesed-black font-semibold transition">
+                    <i class="fa-solid fa-globe mr-1"></i> Ver Site Público
+                </button>
+                <button onclick="switchView('admin')" id="btn-view-admin" class="px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition">
+                    <i class="fa-solid fa-lock mr-1 text-hesed-gold"></i> Painel Administrador
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 1: SITE PÚBLICO (CLIENTE FINAL)                                 -->
+    <!-- ===================================================================== -->
+    <div id="public-view" class="block">
+        
+        <!-- Header / Navegação -->
+        <header class="bg-hesed-black/95 backdrop-blur-md text-white sticky top-9 z-40 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Brand Logo Recriada em Vetor + Texto -->
+                    <a href="#" class="flex items-center gap-3 group">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-b from-slate-700 to-black p-0.5 border-2 border-hesed-gold flex items-center justify-center shadow-lg shadow-hesed-gold/20 group-hover:scale-105 transition">
+                            <div class="w-full h-full rounded-full bg-hesed-black flex flex-col items-center justify-center relative overflow-hidden">
+                                <div class="w-8 h-1 rainbow-accent rounded-full mb-0.5 opacity-90"></div>
+                                <i class="fa-solid fa-house-chimney text-hesed-gold text-sm"></i>
+                                <span class="text-[7px] font-extrabold tracking-widest text-hesed-gold mt-0.5">HESED</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-lg tracking-tight text-white leading-none">HESED PAINTING</span>
+                            <span class="block text-[11px] font-medium tracking-widest text-hesed-gold uppercase mt-1">Of Georgia LLC</span>
+                        </div>
+                    </a>
+
+                    <!-- Menu Desktop -->
+                    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                        <a href="#sobre" class="hover:text-hesed-gold transition">Sobre Nós</a>
+                        <a href="#servicos" class="hover:text-hesed-gold transition">Serviços</a>
+                        <a href="#galeria" class="hover:text-hesed-gold transition">Antes & Depois</a>
+                        <a href="#avaliacoes" class="hover:text-hesed-gold transition">Avaliações</a>
+                    </nav>
+
+                    <!-- CTA Orçamento -->
+                    <div class="flex items-center gap-3">
+                        <a href="#orcamento" class="gold-gradient text-hesed-black font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-hesed-gold/20 hover:brightness-110 transition">
+                            Orçamento Grátis
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Linha sutil inspirada no arco-íris da logo -->
+            <div class="h-0.5 w-full rainbow-accent opacity-80"></div>
+        </header>
+
+        <!-- Hero Section (Inspirada em líderes do mercado americano) -->
+        <section class="relative bg-hesed-black text-white overflow-hidden">
+            <!-- Imagem de fundo com overlay escuro elegante -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80" 
+                     alt="Casa moderna recém pintada" 
+                     onerror="this.src='https://placehold.co/1920x1080/0F1115/D4AF37?text=HESED+Painting+Georgia'"
+                     class="w-full h-full object-cover opacity-35">
+                <div class="absolute inset-0 bg-gradient-to-r from-hesed-black via-hesed-black/85 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-hesed-gold/40 text-hesed-gold text-xs font-semibold uppercase tracking-wider mb-6">
+                        <i class="fa-solid fa-award"></i> Excelência em Pintura na Geórgia
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                        Transformamos sua propriedade com <span class="gold-text-gradient">acabamento impecável.</span>
+                    </h1>
+                    <p class="text-lg text-slate-300 mb-8 leading-relaxed">
+                        Da preparação minuciosa à última demão. A <strong>HESED Painting of Georgia LLC</strong> entrega qualidade superior, pontualidade e proteção duradoura para residências e empresas.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#orcamento" class="gold-gradient text-hesed-black font-bold px-8 py-4 rounded-xl text-center shadow-xl shadow-hesed-gold/20 hover:scale-[1.02] transition">
+                            Solicitar Orçamento Sem Compromisso
+                        </a>
+                        <a href="#galeria" class="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-center backdrop-blur-sm transition">
+                            <i class="fa-solid fa-images mr-2 text-hesed-gold"></i> Ver Antes e Depois
+                        </a>
+                    </div>
+
+                    <!-- Selos de Confiança (Padrão US Painting Companies) -->
+                    <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/15">
+                        <div>
+                            <div class="text-2xl font-bold text-hesed-gold">100%</div>
+                            <div class="text-xs text-slate-400">Licenciada & Segurada</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-hesed-gold flex items-center gap-1">
+                                5.0 <i class="fa-solid fa-star text-sm"></i>
+                            </div>
+                            <div class="text-xs text-slate-400">Avaliação dos Clientes</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-hesed-gold">Garantia</div>
+                            <div class="text-xs text-slate-400">Satisfação Total</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre a Empresa -->
+        <section id="sobre" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="relative">
+                        <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate-200">
+                            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&q=80" 
+                                 alt="Equipe profissional de pintura"
+                                 onerror="this.src='https://placehold.co/800x600/181B20/D4AF37?text=Equipe+HESED+Painting'"
+                                 class="w-full h-[420px] object-cover">
+                        </div>
+                        <!-- Card Flutuante com a Logo -->
+                        <div class="absolute -bottom-6 -right-4 sm:right-6 bg-hesed-black text-white p-6 rounded-2xl shadow-xl border border-hesed-gold/40 max-w-xs">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i class="fa-solid fa-paint-roller text-2xl text-hesed-gold"></i>
+                                <span class="font-bold text-sm">Compromisso HESED</span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                "Hesed" significa bondade, lealdade e excelência no cuidado com cada detalhe do seu lar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="text-hesed-goldDark font-bold text-xs uppercase tracking-widest">Sobre a Empresa</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-6">
+                            Mais do que tinta nas paredes: renovamos o valor do seu imóvel.
+                        </h2>
+                        <p class="text-slate-600 mb-4 leading-relaxed">
+                            A <strong>HESED Painting of Georgia LLC</strong> nasceu com a missão de elevar o padrão dos serviços de pintura na Geórgia. Sabemos que contratar uma equipe para entrar na sua casa ou empresa exige confiança absoluta.
+                        </p>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Por isso, trabalhamos com proteção completa de móveis e pisos, preparação rigorosa de superfícies (lixamento, calafetagem e primer) e tintas premium das melhores marcas (Sherwin-Williams e Benjamin Moore).
+                        </p>
+
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-3 text-sm font-medium text-slate-700">
+                                <span class="w-6 h-6 rounded-full bg-hesed-gold/20 text-hesed-goldDark flex items-center justify-center"><i class="fa-solid fa-check text-xs"></i></span>
+                                Limpeza impecável ao final de cada dia de trabalho
+                            </li>
+                            <li class="flex items-center gap-3 text-sm font-medium text-slate-700">
+                                <span class="w-6 h-6 rounded-full bg-hesed-gold/20 text-hesed-goldDark flex items-center justify-center"><i class="fa-solid fa-check text-xs"></i></span>
+                                Consultoria gratuita de cores e acabamentos
+                            </li>
+                            <li class="flex items-center gap-3 text-sm font-medium text-slate-700">
+                                <span class="w-6 h-6 rounded-full bg-hesed-gold/20 text-hesed-goldDark flex items-center justify-center"><i class="fa-solid fa-check text-xs"></i></span>
+                                Cumprimento rigoroso de prazos e orçamento transparente
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Serviços -->
+        <section id="servicos" class="py-20 bg-slate-100 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-hesed-goldDark font-bold text-xs uppercase tracking-widest">Nossas Especialidades</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Soluções Completas em Pintura</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200/80 hover:border-hesed-gold transition group">
+                        <div class="w-14 h-14 rounded-xl bg-hesed-black text-hesed-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-couch"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Pintura Interna Residencial</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Salas, quartos, cozinhas, tetos, rodapés e portas com linhas perfeitas, zero respingos e tintas sem odor.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200/80 hover:border-hesed-gold transition group">
+                        <div class="w-14 h-14 rounded-xl bg-hesed-black text-hesed-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Pintura Externa & Fachadas</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Lavagem sob pressão (pressure washing), tratamento contra umidade e pintura resistente ao clima da Geórgia.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200/80 hover:border-hesed-gold transition group">
+                        <div class="w-14 h-14 rounded-xl bg-hesed-black text-hesed-gold flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-kitchen-set"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Armários & Comercial</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Renovação de armários de cozinha com acabamento laqueado de fábrica, além de escritórios e lojas comerciais.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- GALERIA ANTES E DEPOIS (ALIMENTADA PELO PAINEL ADMIN)              -->
+        <!-- ================================================================= -->
+        <section id="galeria" class="py-20 bg-hesed-black text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-hesed-gold font-bold text-xs uppercase tracking-widest">Resultados Reais</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Galeria Antes & Depois</h2>
+                        <p class="text-slate-400 text-sm mt-2 max-w-xl">
+                            Arraste o controle sobre as fotos para comparar a transformação ou assista aos vídeos dos nossos projetos concluídos.
+                        </p>
+                    </div>
+                    <!-- Filtros da Galeria -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterGallery('all')" class="gallery-filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-hesed-gold text-hesed-black transition" data-filter="all">Todos</button>
+                        <button onclick="filterGallery('photo')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition" data-filter="photo">Fotos Antes/Depois</button>
+                        <button onclick="filterGallery('video')" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition" data-filter="video">Vídeos</button>
+                    </div>
+                </div>
+
+                <!-- Grid Dinâmico de Projetos -->
+                <div id="gallery-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Os cards serão renderizados via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- AVALIAÇÕES DE CLIENTES (COM FORMULÁRIO PARA O PRÓPRIO CLIENTE)     -->
+        <!-- ================================================================= -->
+        <section id="avaliacoes" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-hesed-goldDark font-bold text-xs uppercase tracking-widest">Depoimentos Reais</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">O que nossos clientes dizem</h2>
+                    <p class="text-slate-600 text-sm mt-2">
+                        Já realizou um serviço com a HESED Painting? Deixe sua avaliação abaixo!
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-10 items-start">
+                    <!-- Lista de Comentários (7 colunas) -->
+                    <div class="lg:col-span-7 space-y-5" id="reviews-list">
+                        <!-- Comentários renderizados via JS -->
+                    </div>
+
+                    <!-- Formulário para o Cliente Avaliar (5 colunas) -->
+                    <div class="lg:col-span-5 bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm sticky top-32">
+                        <h3 class="text-xl font-bold text-slate-900 mb-1">Avalie Nosso Trabalho</h3>
+                        <p class="text-xs text-slate-500 mb-6">Sua opinião ajuda outros proprietários na Geórgia.</p>
+
+                        <form id="review-form" onsubmit="handleNewReview(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Seu Nome *</label>
+                                <input type="text" id="rev-name" required placeholder="Ex: Michael Johnson" 
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-hesed-gold focus:border-hesed-gold outline-none text-sm bg-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Cidade / Serviço Realizado</label>
+                                <input type="text" id="rev-service" placeholder="Ex: Pintura Externa - Marietta, GA" 
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-hesed-gold focus:border-hesed-gold outline-none text-sm bg-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Sua Nota *</label>
+                                <div class="flex items-center gap-2 text-2xl text-slate-300" id="star-rating-selector">
+                                    <button type="button" onclick="setRating(1)" class="star-btn text-hesed-gold hover:scale-110 transition"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(2)" class="star-btn text-hesed-gold hover:scale-110 transition"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(3)" class="star-btn text-hesed-gold hover:scale-110 transition"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(4)" class="star-btn text-hesed-gold hover:scale-110 transition"><i class="fa-solid fa-star"></i></button>
+                                    <button type="button" onclick="setRating(5)" class="star-btn text-hesed-gold hover:scale-110 transition"><i class="fa-solid fa-star"></i></button>
+                                </div>
+                                <input type="hidden" id="rev-rating" value="5">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Seu Comentário *</label>
+                                <textarea id="rev-comment" rows="3" required placeholder="Conte como foi sua experiência com a equipe HESED..." 
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-hesed-gold focus:border-hesed-gold outline-none text-sm bg-white"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full gold-gradient text-hesed-black font-bold py-3 rounded-xl shadow-md hover:brightness-105 transition">
+                                Publicar Avaliação
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Orçamento / Contato -->
+        <section id="orcamento" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="bg-hesed-dark border border-hesed-gold/30 rounded-3xl p-8 sm:p-12 shadow-2xl">
+                    <div class="text-center mb-8">
+                        <span class="text-hesed-gold font-bold text-xs uppercase tracking-widest">Contato Rápido</span>
+                        <h2 class="text-3xl font-extrabold mt-2">Solicite seu Orçamento Gratuito</h2>
+                        <p class="text-slate-400 text-sm mt-2">Atendemos Atlanta, Marietta, Alpharetta, Roswell e toda a região da Geórgia.</p>
+                    </div>
+
+                    <form onsubmit="handleQuoteSubmit(event)" class="grid sm:grid-cols-2 gap-4">
+                        <input type="text" required placeholder="Nome Completo" class="px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white placeholder-slate-400 text-sm focus:border-hesed-gold outline-none">
+                        <input type="tel" required placeholder="Telefone / WhatsApp" class="px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white placeholder-slate-400 text-sm focus:border-hesed-gold outline-none">
+                        <input type="email" placeholder="E-mail" class="px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white placeholder-slate-400 text-sm focus:border-hesed-gold outline-none">
+                        <select class="px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-slate-300 text-sm focus:border-hesed-gold outline-none">
+                            <option value="interna">Pintura Interna</option>
+                            <option value="externa">Pintura Externa</option>
+                            <option value="armarios">Pintura de Armários</option>
+                            <option value="comercial">Pintura Comercial</option>
+                        </select>
+                        <textarea rows="3" placeholder="Descreva brevemente o projeto (ex: pintura da sala e fachada)..." class="sm:col-span-2 px-4 py-3 rounded-xl bg-black/40 border border-white/15 text-white placeholder-slate-400 text-sm focus:border-hesed-gold outline-none"></textarea>
+                        <button type="submit" class="sm:col-span-2 gold-gradient text-hesed-black font-bold py-4 rounded-xl shadow-lg hover:brightness-110 transition">
+                            Enviar Pedido de Orçamento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-hesed-black text-slate-400 py-12 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full border border-hesed-gold flex items-center justify-center text-hesed-gold font-bold text-xs">
+                        HESED
+                    </div>
+                    <div>
+                        <p class="text-white font-bold text-sm">HESED Painting of Georgia LLC</p>
+                        <p class="text-xs">Licensed & Insured • Georgia, USA</p>
+                    </div>
+                </div>
+                <div class="text-xs text-center sm:text-right">
+                    <p>&copy; 2026 HESED Painting of Georgia LLC. Todos os direitos reservados.</p>
+                    <button onclick="switchView('admin')" class="text-hesed-gold hover:underline mt-1 inline-block">
+                        Acesso Restrito (Proprietário)
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 2: PAINEL ADMINISTRATIVO (GERENCIAMENTO DE FOTOS/VÍDEOS/REVIEWS) -->
+    <!-- ===================================================================== -->
+    <div id="admin-view" class="hidden min-h-screen bg-slate-100 pb-20">
+        
+        <!-- Header do Painel Admin -->
+        <div class="bg-hesed-black text-white py-6 px-4 sm:px-8 border-b border-hesed-gold/40">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl gold-gradient text-hesed-black flex items-center justify-center text-xl font-bold shadow">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-xl font-bold">Painel Administrativo</h1>
+                            <span class="px-2 py-0.5 text-[10px] font-bold bg-hesed-gold/20 text-hesed-gold rounded-full border border-hesed-gold/30">HESED ADMIN</span>
+                        </div>
+                        <p class="text-xs text-slate-400">Adicione fotos/vídeos de Antes & Depois e gerencie as avaliações do site.</p>
+                    </div>
+                </div>
+                <button onclick="switchView('public')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Voltar ao Site Público
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 mt-8">
+            
+            <!-- Cards de Resumo Rápido -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="text-xs text-slate-500 font-semibold uppercase">Projetos na Galeria</span>
+                    <div id="stat-projects" class="text-3xl font-extrabold text-slate-900 mt-1">3</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="text-xs text-slate-500 font-semibold uppercase">Avaliações Publicadas</span>
+                    <div id="stat-reviews" class="text-3xl font-extrabold text-slate-900 mt-1">3</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="text-xs text-slate-500 font-semibold uppercase">Média de Satisfação</span>
+                    <div class="text-3xl font-extrabold text-hesed-goldDark mt-1">5.0 ★</div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <span class="text-xs text-slate-500 font-semibold uppercase">Status do Site</span>
+                    <div class="text-sm font-bold text-emerald-600 mt-2 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Online e Atualizado
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                
+                <!-- Coluna Esquerda: Formulário para Adicionar Novo Antes & Depois / Vídeo -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                        <h2 class="text-lg font-bold text-slate-900 mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-hesed-goldDark"></i> Adicionar Novo Projeto
+                        </h2>
+                        <p class="text-xs text-slate-500 mb-6">Publique fotos comparativas (Antes/Depois) ou vídeos diretamente na galeria do site.</p>
+
+                        <form id="admin-upload-form" onsubmit="handleAdminAddProject(event)" class="space-y-4">
+                            <!-- Tipo de Mídia -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Tipo de Conteúdo</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" onclick="toggleMediaType('photo')" id="type-photo-btn" class="py-2.5 px-3 rounded-xl border-2 border-hesed-gold bg-hesed-gold/10 text-slate-900 font-bold text-xs flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-images"></i> Fotos Antes/Depois
+                                    </button>
+                                    <button type="button" onclick="toggleMediaType('video')" id="type-video-btn" class="py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 font-semibold text-xs flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-video"></i> Vídeo do Serviço
+                                    </button>
+                                </div>
+                                <input type="hidden" id="proj-type" value="photo">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Título do Projeto *</label>
+                                <input type="text" id="proj-title" required placeholder="Ex: Renovação Sala de Estar - Alpharetta" 
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-hesed-gold outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Descrição Breve</label>
+                                <input type="text" id="proj-desc" placeholder="Ex: Pintura completa em tons neutros Sherwin-Williams" 
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-hesed-gold outline-none">
+                            </div>
+
+                            <!-- Campos para Foto Antes e Depois -->
+                            <div id="photo-inputs" class="space-y-4 pt-2 border-t border-slate-100">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Foto ANTES (Selecione do dispositivo)</label>
+                                    <input type="file" id="proj-before-file" accept="image/*" 
+                                        class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white hover:file:bg-slate-700 cursor-pointer">
+                                    <p class="text-[11px] text-slate-400 mt-1">Ou deixe em branco para usar imagem de demonstração.</p>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Foto DEPOIS (Selecione do dispositivo)</label>
+                                    <input type="file" id="proj-after-file" accept="image/*" 
+                                        class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-hesed-gold file:text-hesed-black hover:file:brightness-105 cursor-pointer">
+                                </div>
+                            </div>
+
+                            <!-- Campos para Vídeo -->
+                            <div id="video-inputs" class="hidden space-y-4 pt-2 border-t border-slate-100">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Arquivo de Vídeo (MP4 / MOV) ou Link</label>
+                                    <input type="file" id="proj-video-file" accept="video/*" 
+                                        class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-900 file:text-white cursor-pointer mb-2">
+                                    <input type="url" id="proj-video-url" placeholder="Ou cole uma URL de vídeo (ex: YouTube / MP4)" 
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-hesed-gold outline-none">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full gold-gradient text-hesed-black font-bold py-3.5 rounded-xl shadow-md hover:brightness-105 transition mt-2">
+                                <i class="fa-solid fa-plus mr-1"></i> Publicar na Galeria do Site
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Gerenciar Projetos e Moderar Avaliações -->
+                <div class="lg:col-span-7 space-y-8">
+                    
+                    <!-- Lista de Projetos Publicados -->
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                        <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center justify-between">
+                            <span><i class="fa-solid fa-photo-film text-hesed-goldDark mr-2"></i> Mídias Publicadas na Galeria</span>
+                        </h2>
+                        <div id="admin-projects-list" class="space-y-3">
+                            <!-- Renderizado via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Moderação de Avaliações dos Clientes -->
+                    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                        <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center justify-between">
+                            <span><i class="fa-solid fa-comments text-hesed-goldDark mr-2"></i> Avaliações dos Clientes</span>
+                        </h2>
+                        <div id="admin-reviews-list" class="space-y-3">
+                            <!-- Renderizado via JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript para Interatividade e Gerenciamento de Estado do Protótipo -->
+    <script>
+        // Estado Inicial Mockado (Dados realistas para demonstração)
+        let projects = [
+            {
+                id: 1,
+                type: 'photo',
+                title: 'Fachada Residencial - Marietta, GA',
+                desc: 'Lavagem completa, reparo de madeira e pintura externa em branco neve com detalhes em preto.',
+                beforeImg: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80',
+                afterImg: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 2,
+                type: 'photo',
+                title: 'Sala de Estar & Cozinha - Alpharetta, GA',
+                desc: 'Modernização interna com acabamento acetinado lavável e recorte perfeito no teto.',
+                beforeImg: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=800&q=80',
+                afterImg: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 3,
+                type: 'video',
+                title: 'Tour: Acabamento de Alto Padrão em Roswell',
+                desc: 'Vídeo mostrando os detalhes do isolamento, preparação e resultado final da pintura.',
+                videoPoster: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80',
+                videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-worker-painting-a-wall-with-a-roller-42636-large.mp4'
+            }
+        ];
+
+        let reviews = [
+            {
+                id: 101,
+                name: 'Robert & Sarah Jenkins',
+                service: 'Pintura Externa - Marietta, GA',
+                rating: 5,
+                comment: 'A equipe da HESED Painting superou todas as nossas expectativas. Protegeram todo o jardim, foram extremamente pontuais e a casa parece nova!',
+                date: 'Há 3 dias'
+            },
+            {
+                id: 102,
+                name: 'Carlos Mendes',
+                service: 'Pintura Interna e Armários - Atlanta, GA',
+                rating: 5,
+                comment: 'Profissionalismo raro de encontrar hoje em dia. Os armários da cozinha ficaram com acabamento de fábrica. Recomendo de olhos fechados.',
+                date: 'Há 1 semana'
+            },
+            {
+                id: 103,
+                name: 'Amanda Peterson',
+                service: 'Sala e Quartos - Sandy Springs, GA',
+                rating: 5,
+                comment: 'Orçamento justo, limpeza impecável ao final de cada dia e muita atenção aos detalhes nos rodapés e portas.',
+                date: 'Há 2 semanas'
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // Sistema de Notificação Toast (Sem usar alert)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-hesed-black border-hesed-gold text-white' : 'bg-red-900 border-red-400 text-white';
+            
+            toast.className = `${bgColor} border px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <i class="fa-solid ${type === 'success' ? 'fa-circle-check text-hesed-gold' : 'fa-circle-exclamation text-red-400'} text-base"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Alternar entre Visão Pública e Visão Admin
+        function switchView(view) {
+            const publicView = document.getElementById('public-view');
+            const adminView = document.getElementById('admin-view');
+            const badge = document.getElementById('current-mode-badge');
+            const btnPublic = document.getElementById('btn-view-public');
+            const btnAdmin = document.getElementById('btn-view-admin');
+
+            if (view === 'admin') {
+                publicView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                badge.textContent = 'Painel do Administrador';
+                btnAdmin.className = 'px-3 py-1 rounded-full bg-hesed-gold text-hesed-black font-semibold transition';
+                btnPublic.className = 'px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition';
+                renderAdminLists();
+            } else {
+                adminView.classList.add('hidden');
+                publicView.classList.remove('hidden');
+                badge.textContent = 'Visão do Cliente (Site Público)';
+                btnPublic.className = 'px-3 py-1 rounded-full bg-hesed-gold text-hesed-black font-semibold transition';
+                btnAdmin.className = 'px-3 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition';
+                renderGallery();
+                renderReviews();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Renderizar Galeria Pública (Com Slider Interativo Antes/Depois)
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+
+            const filtered = projects.filter(p => currentFilter === 'all' || p.type === currentFilter);
+
+            filtered.forEach(proj => {
+                const card = document.createElement('div');
+                card.className = 'bg-hesed-dark rounded-2xl overflow-hidden border border-white/10 shadow-xl flex flex-col';
+
+                if (proj.type === 'photo') {
+                    card.innerHTML = `
+                        <div class="ba-container h-64 w-full relative" id="ba-${proj.id}">
+                            <!-- Imagem DEPOIS (Fundo) -->
+                            <img src="${proj.afterImg}" alt="Depois" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-hesed-gold text-hesed-black text-[10px] font-extrabold px-2.5 py-1 rounded-md uppercase z-10 shadow">Depois</span>
+                            
+                            <!-- Imagem ANTES (Sobreposta) -->
+                            <div class="ba-before-wrapper" id="ba-before-${proj.id}">
+                                <img src="${proj.beforeImg}" alt="Antes" class="w-full h-full object-cover max-w-none" style="width: 100%;">
+                                <span class="absolute top-3 left-3 bg-black/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase z-10 border border-white/20">Antes</span>
+                            </div>
+
+                            <!-- Controle Deslizante -->
+                            <div class="ba-handle" id="ba-handle-${proj.id}">
+                                <i class="fa-solid fa-arrows-left-right text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-hesed-gold">Antes & Depois</span>
+                                    <span class="text-[11px] text-slate-400"><i class="fa-solid fa-hand-pointer mr-1"></i>Arraste para comparar</span>
+                                </div>
+                                <h3 class="font-bold text-lg text-white mb-2">${proj.title}</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed">${proj.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                    initBeforeAfterSlider(proj.id);
+                } else {
+                    card.innerHTML = `
+                        <div class="h-64 w-full bg-black relative flex items-center justify-center overflow-hidden">
+                            <video controls poster="${proj.videoPoster || ''}" class="w-full h-full object-cover">
+                                <source src="${proj.videoUrl}" type="video/mp4">
+                                Seu navegador não suporta vídeos.
+                            </video>
+                            <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase pointer-events-none">
+                                <i class="fa-solid fa-play mr-1"></i> Vídeo
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-hesed-gold block mb-2">Vídeo do Projeto</span>
+                                <h3 class="font-bold text-lg text-white mb-2">${proj.title}</h3>
+                                <p class="text-slate-400 text-xs leading-relaxed">${proj.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+        }
+
+        // Lógica do Slider Antes/Depois (Mouse e Touch)
+        function initBeforeAfterSlider(id) {
+            const container = document.getElementById(`ba-${id}`);
+            const beforeWrapper = document.getElementById(`ba-before-${id}`);
+            const handle = document.getElementById(`ba-handle-${id}`);
+            const beforeImg = beforeWrapper.querySelector('img');
+            
+            if (!container || !beforeWrapper || !handle) return;
+
+            // Ajustar largura da imagem interna para corresponder ao container
+            const syncImgWidth = () => {
+                beforeImg.style.width = `${container.offsetWidth}px`;
+            };
+            syncImgWidth();
+            window.addEventListener('resize', syncImgWidth);
+
+            let isDragging = false;
+
+            const moveSlider = (clientX) => {
+                const rect = container.getBoundingClientRect();
+                let pos = ((clientX - rect.left) / rect.width) * 100;
+                pos = Math.max(5, Math.min(95, pos));
+                beforeWrapper.style.width = `${pos}%`;
+                handle.style.left = `${pos}%`;
+            };
+
+            container.addEventListener('mousedown', (e) => { isDragging = true; moveSlider(e.clientX); });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => { if (isDragging) moveSlider(e.clientX); });
+
+            container.addEventListener('touchstart', (e) => { isDragging = true; moveSlider(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchend', () => { isDragging = false; });
+            container.addEventListener('touchmove', (e) => { if (isDragging) moveSlider(e.touches[0].clientX); }, { passive: true });
+        }
+
+        // Filtrar Galeria
+        function filterGallery(type) {
+            currentFilter = type;
+            document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === type) {
+                    btn.className = 'gallery-filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-hesed-gold text-hesed-black transition';
+                } else {
+                    btn.className = 'gallery-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition';
+                }
+            });
+            renderGallery();
+        }
+
+        // Renderizar Avaliações Públicas
+        function renderReviews() {
+            const list = document.getElementById('reviews-list');
+            list.innerHTML = '';
+
+            reviews.forEach(rev => {
+                const starsHtml = Array(5).fill(0).map((_, i) => 
+                    `<i class="fa-solid fa-star ${i < rev.rating ? 'text-hesed-gold' : 'text-slate-300'}"></i>`
+                ).join('');
+
+                const item = document.createElement('div');
+                item.className = 'bg-slate-50 p-6 rounded-2xl border border-slate-200/80 shadow-sm';
+                item.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-hesed-black text-hesed-gold font-bold flex items-center justify-center text-sm">
+                                ${rev.name.charAt(0).toUpperCase()}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">${rev.name}</h4>
+                                <span class="text-xs text-slate-500">${rev.service || 'Cliente Verificado'}</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs mb-0.5">${starsHtml}</div>
+                            <span class="text-[11px] text-slate-400">${rev.date}</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">"${rev.comment}"</p>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // Selecionar Estrelas no Formulário de Avaliação
+        function setRating(val) {
+            document.getElementById('rev-rating').value = val;
+            const buttons = document.querySelectorAll('#star-rating-selector .star-btn');
+            buttons.forEach((btn, idx) => {
+                if (idx < val) {
+                    btn.classList.add('text-hesed-gold');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('text-hesed-gold');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+        }
+
+        // Submeter Nova Avaliação pelo Cliente
+        function handleNewReview(e) {
+            e.preventDefault();
+            const name = document.getElementById('rev-name').value.trim();
+            const service = document.getElementById('rev-service').value.trim();
+            const rating = parseInt(document.getElementById('rev-rating').value);
+            const comment = document.getElementById('rev-comment').value.trim();
+
+            reviews.unshift({
+                id: Date.now(),
+                name,
+                service: service || 'Cliente HESED Painting',
+                rating,
+                comment,
+                date: 'Agora mesmo'
+            });
+
+            e.target.reset();
+            setRating(5);
+            renderReviews();
+            showToast('Obrigado! Sua avaliação foi publicada no site.');
+        }
+
+        // Submeter Orçamento
+        function handleQuoteSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Solicitação enviada! Entraremos em contato em breve.');
+        }
+
+        // =====================================================================
+        // FUNÇÕES DO PAINEL ADMINISTRATIVO
+        // =====================================================================
+
+        function toggleMediaType(type) {
+            document.getElementById('proj-type').value = type;
+            const photoBtn = document.getElementById('type-photo-btn');
+            const videoBtn = document.getElementById('type-video-btn');
+            const photoInputs = document.getElementById('photo-inputs');
+            const videoInputs = document.getElementById('video-inputs');
+
+            if (type === 'photo') {
+                photoBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-hesed-gold bg-hesed-gold/10 text-slate-900 font-bold text-xs flex items-center justify-center gap-2';
+                videoBtn.className = 'py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 font-semibold text-xs flex items-center justify-center gap-2';
+                photoInputs.classList.remove('hidden');
+                videoInputs.classList.add('hidden');
+            } else {
+                videoBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-hesed-gold bg-hesed-gold/10 text-slate-900 font-bold text-xs flex items-center justify-center gap-2';
+                photoBtn.className = 'py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 font-semibold text-xs flex items-center justify-center gap-2';
+                videoInputs.classList.remove('hidden');
+                photoInputs.classList.add('hidden');
+            }
+        }
+
+        function handleAdminAddProject(e) {
+            e.preventDefault();
+            const type = document.getElementById('proj-type').value;
+            const title = document.getElementById('proj-title').value.trim();
+            const desc = document.getElementById('proj-desc').value.trim() || 'Serviço executado pela equipe HESED Painting of Georgia LLC.';
+
+            if (type === 'photo') {
+                const beforeFile = document.getElementById('proj-before-file').files[0];
+                const afterFile = document.getElementById('proj-after-file').files[0];
+
+                const beforeUrl = beforeFile 
+                    ? URL.createObjectURL(beforeFile) 
+                    : 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80';
+                const afterUrl = afterFile 
+                    ? URL.createObjectURL(afterFile) 
+                    : 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80';
+
+                projects.unshift({
+                    id: Date.now(),
+                    type: 'photo',
+                    title,
+                    desc,
+                    beforeImg: beforeUrl,
+                    afterImg: afterUrl
+                });
+            } else {
+                const videoFile = document.getElementById('proj-video-file').files[0];
+                const videoUrlInput = document.getElementById('proj-video-url').value.trim();
+                
+                const finalVideoUrl = videoFile 
+                    ? URL.createObjectURL(videoFile) 
+                    : (videoUrlInput || 'https://assets.mixkit.co/videos/preview/mixkit-worker-painting-a-wall-with-a-roller-42636-large.mp4');
+
+                projects.unshift({
+                    id: Date.now(),
+                    type: 'video',
+                    title,
+                    desc,
+                    videoPoster: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80',
+                    videoUrl: finalVideoUrl
+                });
+            }
+
+            e.target.reset();
+            toggleMediaType('photo');
+            renderAdminLists();
+            showToast('Projeto adicionado! Já está visível no Site Público.');
+        }
+
+        function deleteProject(id) {
+            projects = projects.filter(p => p.id !== id);
+            renderAdminLists();
+            showToast('Projeto removido da galeria.');
+        }
+
+        function deleteReview(id) {
+            reviews = reviews.filter(r => r.id !== id);
+            renderAdminLists();
+            showToast('Avaliação removida.');
+        }
+
+        function renderAdminLists() {
+            document.getElementById('stat-projects').textContent = projects.length;
+            document.getElementById('stat-reviews').textContent = reviews.length;
+
+            // Lista de Projetos no Admin
+            const projList = document.getElementById('admin-projects-list');
+            projList.innerHTML = '';
+
+            projects.forEach(p => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200 gap-4';
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <div class="w-12 h-12 rounded-lg bg-slate-900 text-hesed-gold flex items-center justify-center shrink-0 overflow-hidden">
+                            ${p.type === 'photo' 
+                                ? `<img src="${p.afterImg}" class="w-full h-full object-cover">` 
+                                : `<i class="fa-solid fa-video"></i>`}
+                        </div>
+                        <div class="truncate">
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-200 text-slate-700">
+                                ${p.type === 'photo' ? 'Fotos Antes/Depois' : 'Vídeo'}
+                            </span>
+                            <h4 class="font-bold text-sm text-slate-900 truncate mt-0.5">${p.title}</h4>
+                        </div>
+                    </div>
+                    <button onclick="deleteProject(${p.id})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold shrink-0 transition">
+                        <i class="fa-solid fa-trash"></i> Excluir
+                    </button>
+                `;
+                projList.appendChild(row);
+            });
+
+            // Lista de Avaliações no Admin
+            const revList = document.getElementById('admin-reviews-list');
+            revList.innerHTML = '';
+
+            reviews.forEach(r => {
+                const row = document.createElement('div');
+                row.className = 'flex items-start justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200 gap-4';
+                row.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-sm text-slate-900">${r.name}</span>
+                            <span class="text-xs text-hesed-goldDark font-bold">${r.rating}.0 ★</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1 line-clamp-2">"${r.comment}"</p>
+                    </div>
+                    <button onclick="deleteReview(${r.id})" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold shrink-0 transition">
+                        <i class="fa-solid fa-trash"></i> Remover
+                    </button>
+                `;
+                revList.appendChild(row);
+            });
+        }
+
+        // Inicialização ao carregar a página
+        window.onload = function() {
+            renderGallery();
+            renderReviews();
+        };
+    </script>
+</body>
+</html>
